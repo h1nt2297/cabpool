@@ -1,6 +1,6 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
-
+from django.utils import timezone 
 
 class User(AbstractUser):
     class Hostel(models.TextChoices):
@@ -20,4 +20,14 @@ class User(AbstractUser):
 
     def __str__(self):
         return self.email or self.username
+    
+    def year_of_study(self):
+        if self.joining_year is None:
+            return None
+        today = timezone.localdate()
+        year = today.year-self.joining_year
+        if today.month>8:
+            year += 1
+        
+        return year
     

@@ -1,5 +1,6 @@
 from django.db import models
-
+from django.core.exceptions import ValidationError   # top of file
+from django.utils import timezone
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
@@ -54,8 +55,13 @@ class Cab(models.Model):                     # Q13, Q14
 
     def __str__(self):
         return f"{self.vehicle_number}: {self.destination} {self.date} {self.slot}"
+    
+    def clean(self):
+        super().clean()
+        if self._state.adding and self.date and self.date < timezone.localdate():
+            raise ValidationError({"date": "The date can't be in the past."})
 
-
+        
 class RideRequest(models.Model):             # Q17, Q18
     class Status(models.TextChoices):
         WAITING = "WAITING", "Waiting"
@@ -94,3 +100,9 @@ class RideRequest(models.Model):             # Q17, Q18
 
     def __str__(self):
         return f"{self.student} → {self.destination} {self.date} {self.slot} ({self.status})"
+
+    def clean(self):
+            super().clean()
+            if self._state.adding and self.date and self.date < timezone.localdate():
+                raise ValidationError({"date": "The date can't be in the past."})
+    
