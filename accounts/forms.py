@@ -18,6 +18,4 @@ class OnboardingForm(forms.ModelForm):
         if len(phone)!=10 or not phone.isdigit():
             raise forms.ValidationError("A phone number must be of 10 digits.")
 
-        # your logic: remove spaces, check it's exactly 10 digits,
-        # otherwise raise forms.ValidationError("...")
         return phone

@@ -30,4 +30,8 @@ class User(AbstractUser):
             year += 1
         
         return year
+
+    @property
+    def has_completed_onboarding(self):
+        return bool(self.phone and self.hostel)
     
