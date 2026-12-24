@@ -45,11 +45,14 @@ class Cab(models.Model):                     # Q13, Q14
                 fields=["vehicle_number", "date", "slot"],
                 name="unique_vehicle_per_trip",
             ),
-            models.CheckConstraint(                                   # Q23
-                condition=Q(capacity__gt=0), name="cab_capacity_positive"
+            models.CheckConstraint(
+                condition=Q(capacity__gt=0),
+                name="cab_capacity_positive",
+                violation_error_message="Capacity must be at least 1.",
             ),
             models.CheckConstraint(
-                condition=Q(total_fare__gte=0), name="cab_fare_not_negative"
+                condition=Q(total_fare__gte=0), name="cab_fare_not_negative",
+                violation_error_message="Fare can't be negative.",
             ),
         ]
 

@@ -1,0 +1,14 @@
+[
+  {"driver_name": "Ramesh Kumar", "driver_phone": "9876543210", "vehicle_number": "RJ18AB1234",
+   "destination": "Delhi Airport", "date": "2027-01-20", "slot": "MORNING", "capacity": 4, "total_fare": "4000.00"},
+  {"driver_name": "Suresh Singh", "driver_phone": "9876543211", "vehicle_number": "RJ18CD5678",
+   "destination": "Jaipur Airport", "date": "2027-01-20", "slot": "EVENING", "capacity": 6, "total_fare": "3000.00"},
+  {"driver_name": "Bad Date", "driver_phone": "9876543212", "vehicle_number": "RJ18EF0001",
+   "destination": "Delhi Airport", "date": "2025-01-01", "slot": "MORNING", "capacity": 4, "total_fare": "4000.00"},
+  {"driver_name": "Zero Seats", "driver_phone": "9876543213", "vehicle_number": "RJ18EF0002",
+   "destination": "Delhi Airport", "date": "2027-01-21", "slot": "NIGHT", "capacity": 0, "total_fare": "4000.00"},
+  {"driver_name": "Nowhere", "driver_phone": "9876543214", "vehicle_number": "RJ18EF0003",
+   "destination": "Mumbai", "date": "2027-01-21", "slot": "MORNING", "capacity": 4, "total_fare": "4000.00"},
+  {"driver_name": "Missing Fields", "destination": "Delhi Airport"}
+]
+
