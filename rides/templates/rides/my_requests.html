@@ -5,7 +5,7 @@
   <p><a href="{% url 'new_request' %}">Request a ride</a></p>
 
   <table>
-    <tr><th>Trip</th><th>Status</th><th>Queue</th></tr>
+    <tr><th>Trip</th><th>Status</th><th>Queue</th><th>Actions</th></tr>
     {% for r in requests %}
       <tr>
         <td>{{ r.destination }}, {{ r.date|date:"j M" }}, {{ r.get_slot_display }}</td>
@@ -17,9 +17,18 @@
             Cab {{ r.cab.vehicle_number }}
           {% endif %}
         </td>
+        <td>
+          {% if r.status == "WAITING" %}
+            <a href="{% url 'edit_request' r.pk %}">Edit</a>
+            <form method="post" action="{% url 'cancel_request' r.pk %}" style="display:inline">
+              {% csrf_token %}
+              <button type="submit" onclick="return confirm('Cancel this request?')">Cancel</button>
+            </form>
+          {% endif %}
+        </td>
       </tr>
     {% empty %}
-      <tr><td colspan="3">No requests yet.</td></tr>
+      <tr><td colspan="4">No requests yet.</td></tr>
     {% endfor %}
   </table>
 {% endblock %}

@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block title %}Request a ride · CabPool{% endblock %}
+{% block title %}{% if editing %}Edit request{% else %}Request a ride{% endif %} · CabPool{% endblock %}
 {% block content %}
-  <h1>Request a ride</h1>
+  <h1>{% if editing %}Edit request{% else %}Request a ride{% endif %}</h1>
   <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit">Request</button>
+    <button type="submit">{% if editing %}Save changes{% else %}Request{% endif %}</button>
   </form>
 {% endblock %}

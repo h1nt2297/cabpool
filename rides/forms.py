@@ -13,4 +13,9 @@ class RideRequestForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["destination"].queryset = Destination.objects.filter(is_active=True)
-        self.fields["date"].widget.attrs["min"] = timezone.localdate().isoformat()
+        #self.fields["date"].widget.attrs["min"] = timezone.localdate().isoformat()
+    def clean_date(self):
+        value = self.cleaned_data["date"]
+        if value < timezone.localdate():
+            raise forms.ValidationError("The date can't be in the past.")
+        return value
