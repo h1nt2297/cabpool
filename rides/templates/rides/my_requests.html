@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}My requests · CabPool{% endblock %}
+{% block content %}
+  <h1>My requests</h1>
+  <p><a href="{% url 'new_request' %}">Request a ride</a></p>
+
+  <table>
+    <tr><th>Trip</th><th>Status</th><th>Queue</th></tr>
+    {% for r in requests %}
+      <tr>
+        <td>{{ r.destination }}, {{ r.date|date:"j M" }}, {{ r.get_slot_display }}</td>
+        <td>{{ r.get_status_display }}</td>
+        <td>
+          {% if r.status == "WAITING" %}
+            You are {{ r.position }} of {{ r.queue_size }}
+          {% elif r.status == "ASSIGNED" %}
+            Cab {{ r.cab.vehicle_number }}
+          {% endif %}
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="3">No requests yet.</td></tr>
+    {% endfor %}
+  </table>
+{% endblock %}

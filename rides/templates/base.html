@@ -10,6 +10,7 @@
     <a href="{% url 'home' %}">CabPool</a>
     {% if user.is_authenticated %}
       {{ user.email }}
+      <a href="{% url 'my_requests' %}">My requests</a>
       <form method="post" action="{% url 'account_logout' %}" style="display:inline">
         {% csrf_token %}
         <button type="submit">Sign out</button>
