@@ -87,6 +87,8 @@ class RideRequest(models.Model):             # Q17, Q18
     fare_share = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
 
     class Meta:
+        permissions = [("dispatch_cab", "Can dispatch cab")]
+
         constraints = [
             models.UniqueConstraint(                                  # Q21
                 fields=["student", "destination", "date", "slot"],
