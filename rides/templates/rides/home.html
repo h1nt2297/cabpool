@@ -1,5 +1,28 @@
 {% extends "base.html" %}
+{% block title %}Trip board · CabPool{% endblock %}
 {% block content %}
   <h1>Trip board</h1>
-  <p>Coming soon.</p>
+  <p><a href="{% url 'new_request' %}">Request a ride</a></p>
+
+  {% for trip in trips %}
+    <section>
+      <h2>{{ trip.destination }}, {{ trip.date|date:"j M" }}, {{ trip.slot }}</h2>
+      <p>{{ trip.waiting }} waiting</p>
+
+      {% if trip.cabs %}
+        <ul>
+          {% for cab in trip.cabs %}
+            <li>
+              {{ cab.vehicle_number }}: {{ cab.filled }}/{{ cab.capacity }} seats
+              ({{ cab.get_status_display }})
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No cab yet.</p>
+      {% endif %}
+    </section>
+  {% empty %}
+    <p>No upcoming trips.</p>
+  {% endfor %}
 {% endblock %}

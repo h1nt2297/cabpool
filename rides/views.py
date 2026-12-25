@@ -1,11 +1,15 @@
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count, Q
-from django.shortcuts import render
 from django.utils import timezone
 
 from accounts.decorators import onboarding_required
 
 from .models import Cab, RideRequest, TimeSlot
+from django.contrib import messages
+from django.db import IntegrityError, transaction
+from django.shortcuts import redirect, render
+
+from .forms import RideRequestForm
 
 SLOT_ORDER = [slot.value for slot in TimeSlot]
 
@@ -59,3 +63,26 @@ def home(request):
         key=lambda t: (t["date"], SLOT_ORDER.index(t["slot_value"]), t["destination"]),
     )
     return render(request, "rides/home.html", {"trips": trip_list})
+
+def new_request(request):
+    if request.user.joining_year is None:
+        messages.error(request, "Only students with an f-series BITS email can request rides.")
+        return redirect("home")
+
+    if request.method == "POST":
+        form = RideRequestForm(request.POST)
+        if form.is_valid():
+            ride = form.save(commit=False)
+            ride.student = request.user
+            try:
+                with transaction.atomic():
+                    ride.save()
+            except IntegrityError:
+                form.add_error(None, "You already have an active request for this trip.")
+            else:
+                messages.success(request, "Ride requested.")
+                return redirect("home")
+    else:
+        form = RideRequestForm()
+
+    return render(request, "rides/new_request.html", {"form": form})
